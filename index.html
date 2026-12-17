@@ -1,230 +1,169 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<title>14 監獄 監獄伺服器</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a101c">
+<title>14監獄｜經典玩法與服規</title>
 <style>
-  body {
-    background-color: #121417;
-    color: #e2e8f0;
-    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
-    line-height: 1.6;
-    margin: 0;
-    padding: 20px;
-  }
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    background-color: #1a1e24;
-    border: 1px solid #2d3540;
-    border-radius: 6px;
-    padding: 24px;
-  }
-  .banner {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  .banner img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-  }
-  h1 {
-    text-align: center;
-    color: #f59e0b;
-    margin: 8px 0 4px;
-    font-size: 28px;
-    letter-spacing: 2px;
-  }
-  .subtitle {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 14px;
-    margin-bottom: 12px;
-  }
-  .motto {
-    text-align: center;
-    background-color: #232931;
-    color: #fbbf24;
-    padding: 8px;
-    border-radius: 4px;
-    font-weight: bold;
-    margin-bottom: 24px;
-    border: 1px solid #374151;
-  }
-  h2 {
-    color: #38bdf8;
-    font-size: 18px;
-    border-left: 4px solid #f59e0b;
-    padding-left: 10px;
-    margin-top: 28px;
-    margin-bottom: 12px;
-    background-color: #20252d;
-    padding-top: 6px;
-    padding-bottom: 6px;
-  }
-  ul {
-    margin: 0;
-    padding-left: 22px;
-  }
-  li {
-    margin-bottom: 6px;
-  }
-  .punish {
-    color: #f87171;
-    font-weight: bold;
-  }
-  .highlight {
-    color: #fbbf24;
-    font-weight: bold;
-  }
-  .cmd-box {
-    background-color: #0f1215;
-    border: 1px solid #2d3540;
-    padding: 12px 16px;
-    border-radius: 4px;
-    margin-top: 10px;
-  }
-  code {
-    background-color: #28303b;
-    color: #4ade80;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-family: Consolas, monospace;
-  }
-  /* 稱號取得方式兩段分欄樣式 */
-  .split-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-  }
-  .split-box {
-    width: 48%;
-    vertical-align: top;
-    background-color: #0f1215;
-    border: 1px solid #2d3540;
-    border-radius: 4px;
-    padding: 12px 16px;
-  }
-  .split-gap {
-    width: 4%;
-  }
-  .stat-name {
-    color: #fbbf24;
-    font-weight: bold;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:#080e18;color:#e0e6f0;font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif}
+a{color:#9ad8ff;text-decoration:none}a:hover,a:focus{color:white;text-decoration:underline}
+.wrap{max-width:960px;margin:auto;background:#101a29}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.2;background:#0e1b2d;color:#ffbe43}
+main,section{display:block}
+picture,img{width:100%;height:auto;display:block}
+.motto{background:#ffba3a;padding:8px 4px;text-align:center;color:#0a1625;font-weight:900;letter-spacing:2px;font-size:18px}
+.nav{position:relative;position:sticky;top:0;z-index:3;background:#101b2d;border-bottom:1px solid #354258;text-align:center;padding:5px 0}
+.nav a{display:inline-block;color:#f1f5fb;padding:6px 1.7%;font-size:15px;font-weight:bold}
+.nav a:hover,.nav a:focus{color:#ffbe43}
+.part{padding:26px 4.8% 28px;border-bottom:1px solid #304056;scroll-margin-top:60px}
+.part:nth-of-type(even){background:#111e30}
+h2{font-size:23px;line-height:1.35;color:#fff;margin-bottom:16px}
+h2 span{color:#ffba3a;font:700 16px/1.5 Consolas,monospace;margin-right:13px;border-right:1px solid #785e32;padding-right:13px}
+h3{font-size:18px;color:#ffca68;margin:17px 0 5px}
+p+p{margin-top:6px}b,strong{color:#fff}
+kbd{font:700 .95em/1.5 Consolas,monospace;white-space:nowrap;color:#fff;display:inline-block;line-height:1.3;background:#29384e;border:1px solid #61718c;border-bottom-width:2px;min-width:25px;text-align:center;border-radius:4px;padding:1px 5px}
+ul{padding:0 0 0 1.3em;margin:3px 0}
+li{margin:5px 0}li::marker{color:#f3b953}
+.quick+p{margin-top:12px}
+.quick{border-left:3px solid #6db6fa;background:#182b43;padding:10px 16px;margin-top:12px}
+.free{background:#0e302e;border-left-color:#46ed99}.free b,.green{color:#65f6a5}
+.gold{background:#30291e;border-left-color:#ffba3a}.gold b{color:#ffd274}
+.bad{color:#ff9c91;font-weight:bold}.pen{color:#ffa99d;white-space:nowrap;font-size:.93em;margin-left:.3em}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:inherit;line-height:1.65;margin:7px 0}
+td,th{vertical-align:top;border-bottom:1px solid #30415b;padding:10px 6px}
+th{font-weight:bold;color:#ffcb6e;width:24%;padding-left:0}
+td{padding-right:0}tr:last-child>*{border:0}
+.route{white-space:nowrap}.route kbd{margin:0 1px}.route .arrow{color:#9ab3cf;padding:0 3px}
+.routes th{width:33%}.menu th{width:29%}.menu th kbd{margin-right:3px}.menu td kbd{margin-right:2px}
+.alert{border-left-color:#fa8c7f;background:#341f27;color:#ffded9}.alert b{color:#ffab9e}
+.mode{border-top:1px solid #32445e;margin-top:12px;padding-top:12px}.mode h3{margin:0 0 4px}
+.place{display:inline-block;color:#ffcf6f;white-space:nowrap;font-weight:bold;margin-right:12px}
+.back{float:right;font-size:14px;font-weight:normal;line-height:31px}
+.end{padding:18px 4%;color:#b3c1d5;text-align:center;font-size:14px}
+@media(max-width:680px){body{font-size:15px}.nav{position:relative;padding:3px 0}.nav a{width:32%;padding:5px 0;font-size:14px}.part{scroll-margin-top:0;padding:19px 5%}h2{font-size:20px;margin-bottom:12px}h3{font-size:17px}.motto{font-size:15px;letter-spacing:.5px}th{width:29%}td,th{padding-top:8px;padding-bottom:8px}.quick{padding:9px 12px}}
+@media(max-width:450px){.routes th{width:39%}.menu th{width:34%}.route .arrow{padding:0}.route kbd{margin:0;min-width:21px}.menu th kbd{margin-right:0}}
+@media(max-width:380px){.part{padding-left:4%;padding-right:4%}h2 span{margin-right:8px;padding-right:8px}.back{font-size:12px}h2{font-size:19px}}
 </style>
 </head>
 <body>
-<div class="container">
-
-  <div class="banner">
-    <img src="motd.png" alt="14 監獄主視覺橫幅">
-  </div>
-  <h1>14 監獄</h1>
-  <div class="subtitle">伺服器規章 · 陣營守則 · 常用指令說明</div>
-  <div class="motto">◆ 一個口令一個動作 ｜ 無永久指令 ◆</div>
-
-  <h2>■ 伺服器核心禁令 (Server Bans)</h2>
-  <ul>
-    <li><strong>公正原則：</strong> 嚴禁無理由大屠殺、偏袒、親友團 等不公正行為。<span class="punish">處罰：永久封鎖</span></li>
-    <li><strong>反作弊規範：</strong> 嚴禁使用任何形式的 BUG、外掛或第三方作弊程式。<span class="punish">處罰：永久封鎖</span></li>
-    <li><strong>槍房界線機制：</strong>
-      <ul>
-        <li><strong>過門判定：</strong> 因各類地圖設計不一（如門外設有補血機等設施），槍房範圍一律以「槍房界線」為準。</li>
-        <li><strong>免罰緩衝：</strong> 囚犯只要未通過槍房大門，在門外活動（如使用門外的補血機）皆不算進入槍房。</li>
-        <li><strong>雙腳判定：</strong> <span class="highlight">雙腳進入到槍房內</span> 才算過門，單腳踏過門不算進入槍房。</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h2>■ 囚犯規則 (Prisoners)</h2>
-  <ul>
-    <li><strong>通緝犯判定：</strong> 囚犯若投擲 手榴彈、煙霧彈、閃光彈、撿槍、掏出槍、進入槍房 之行為，一律視為通緝犯（此規則包含自由日玩家）。</li>
-    <li><strong>自由日規範：</strong>
-      <ul>
-        <li>自由日玩家在限定時間內，可以無視任何典獄長的指令。</li>
-        <li>自由日於時間顯示 <code>0:00</code> 時準時結束，此後玩家變回一般囚犯。</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h2>■ 獄警規則 (Guards)</h2>
-  <ul>
-    <li><strong>硬體要求：</strong> 獄警陣營必須擁有麥克風。若無麥克風、麥克風損壞、爆音或講話不清楚者，請至囚犯陣營。<span class="punish">處罰：剔除 / 換隊</span></li>
-    <li><strong>服從命令：</strong> 獄警必須聽從典獄長命令。若不聽話，典獄長可自行將其 TK（團隊擊殺）。<span class="punish">處罰：剔除 / 處死</span></li>
-    <li><strong>牢門限制：</strong> 未得到典獄長命令前，獄警不得擅自開啟牢門。<span class="punish">處罰：剔除 / 處死</span></li>
-    <li><strong>武器管制：</strong>
-      <ul>
-        <li>不得隨意丟棄槍枝（除非典獄長命令）。<span class="punish">處罰：剔除 / 處死</span></li>
-        <li>不得隨意投擲手榴彈、閃光彈、煙霧彈。<span class="punish">處罰：剔除 / 處死</span></li>
-      </ul>
-    </li>
-    <li><strong>自殺限制：</strong> 任何情況下皆不能自殺（除非典獄長允許或屬於意外身亡）。<span class="punish">處罰：剔除</span></li>
-    <li><strong>誤殺懲罰：</strong>
-      <ul>
-        <li>不得隨意誤殺囚犯，或在無典獄長命令下殺死囚犯。<span class="punish">處罰：剔除 / 處死</span></li>
-        <li><strong>誤殺 1 人：</strong> 必須在下一場給予該囚犯自由日一天，此補償不得累積。<span class="punish">處罰：剔除</span></li>
-        <li><strong>誤殺 3 人（含）以上：</strong> 典獄長方必須在下一場給予全體囚犯自由日一天。<span class="punish">處罰：剔除</span></li>
-      </ul>
-    </li>
-  </ul>
-
-  <h2>■ 典獄長 &amp; 老大規則 (Warden &amp; Leader)</h2>
-  <ul>
-    <li><strong>輪流機制：</strong> 典獄長與老大請輪流擔任，嚴禁惡意霸佔位置（除非當下沒有其他玩家想當）。<span class="punish">處罰：剔除 / 處死</span></li>
-    <li><strong>典獄長限制：</strong>
-      <ul>
-        <li><strong>硬體與口條：</strong> 必須擁有清晰的麥克風。若講話速度過快（5速嘴）導致他人聽不懂，請勿擔任。<span class="punish">處罰：剔除 / 處死</span></li>
-        <li><strong>開門時限：</strong> 遊戲時間 <code>1分30秒</code> 前必須開啟牢門。</li>
-        <li><strong>自由日時限：</strong> 給予自由日（包含誤殺補償或全體自由日）必須在遊戲時間 <code>1分30秒</code> 前完成。<span class="punish">處罰：剔除 / 處死</span></li>
-        <li><strong>死亡特權失效：</strong> 當典獄長死亡時，其下達的所有指令 <strong>立即宣告無效</strong>，直到下一位典獄長上任並下達新指令。</li>
-        <li><strong>特殊模式：</strong> 所有特殊模式須在 無自由日情況下，或是 自由日時間到（<code>0:00</code>） 才可開啟。開啟特殊遊戲時 請通知囚犯，請勿直接開啟導致囚犯沒做準備。<span class="punish">處罰：剔除 / 處死</span></li>
-      </ul>
-    </li>
-    <li><strong>囚犯老大限制：</strong>
-      <ul>
-        <li><strong>硬體要求：</strong> 必須擁有麥克風，適用於指揮囚犯進行暴動。<span class="punish">處罰：剔除 / 處死</span></li>
-        <li><strong>無自由日：</strong> 擔任老大者不享有自由日特權。</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h2>■ 常用按鍵與指令設定</h2>
-  <div class="cmd-box">
-    <p><strong>M 或 F3</strong> ：主選單 &nbsp;｜&nbsp; <strong>E 鍵</strong> ：降落傘 &nbsp;｜&nbsp; <strong>V 鍵</strong> ：尿尿</p>
-    <p>如需修改按鍵綁定（請按 <code>~</code> 開啟控制台輸入）：</p>
-    <ul>
-      <li>修改尿尿按鍵（範例改為 X 鍵）： <code>bind x +piss</code></li>
-      <li>修改主選單按鍵（範例改為 F1 鍵）： <code>bind f1 jb_menu</code></li>
-    </ul>
-  </div>
-
-  <h2>■ 稱號戰績取得方式</h2>
-  <table class="split-table">
-    <tr>
-      <td class="split-box">
-        <ul>
-          <li><span class="stat-name">魔王：</span> 在魔王模式中，殺死魔王</li>
-          <li><span class="stat-name">通緝：</span> 當囚犯時殺死獄警成為通緝犯</li>
-          <li><span class="stat-name">單挑勝：</span>單挑對決獲勝</li>
-          <li><span class="stat-name">在線：</span> 加入囚犯或警衛陣營遊玩累計時數</li>
-          <li><span class="stat-name">感染：</span> 殭屍模式中.當殭屍殺死人類</li>
-        </ul>
-      </td>
-      <td class="split-gap"></td>
-      <td class="split-box">
-        <ul>
-          <li><span class="stat-name">倖存：</span> 殭屍模式中，當人類存活到模式結束</li>
-          <li><span class="stat-name">傳彈：</span> 傳炸彈模式中，成功把炸彈傳給別人</li>
-          <li><span class="stat-name">炸警：</span> 傳炸彈模式中，用炸彈炸死警衛</li>
-          <li><span class="stat-name">破冰：</span> 冰凍鬼抓人模式中，救援被凍結的隊友</li>
-          <li><span class="stat-name">尿屍：</span> 按 <code>V</code> 鍵對玩家屍體尿尿</li>
-        </ul>
-      </td>
-    </tr>
-  </table>
-
+<div class="wrap" id="top">
+<h1><picture><source srcset="motd.webp" type="image/webp"><img src="motd.jpg" alt="14監獄・經典玩法｜背印 14 的橘衣囚犯轉頭看著泰迪熊魔王即將踩到香蕉皮"></picture></h1>
+<div class="motto">一個口令一個動作　｜　無永久口令</div>
+<div class="nav" role="navigation" aria-label="公告目錄">
+<a href="#start">新手入監</a><a href="#rules">陣營守則</a><a href="#banana">香蕉犯</a><a href="#games">五種遊戲</a><a href="#shop">監獄幣商城</a><a href="#keys">選單與稱號</a>
+</div>
+<main>
+<section class="part" id="start">
+<h2><span>01</span>第一回合怎麼玩？</h2>
+<p>按 <kbd>M</kbd> 開啟主選單。第一次來建議先當<b>囚犯（T）</b>，聽典獄長的口令，跟著隊友集合。想當<b>獄警（CT）</b>，請先備好清楚的麥克風。</p>
+<div class="quick"><b>看右下角找人</b><br>先看「典獄長」是誰，再看「囚犯老大」。這場有抽到<a href="#banana">香蕉犯</a>，名字就列在老大下方。帽子顯示你目前的配戴。</div>
+<div class="quick free"><b>自由日看畫面下方中央的倒數</b><br>右下角綠字顯示「自由日：全體囚犯」或享有自由日的人數。只有獲得自由日的囚犯可以暫時不聽口令。倒數到 <b>0:00</b>，自由日結束，恢復一般規則。右下角的地圖剩餘時間另計。</div>
+<h3>牢門開了以後</h3>
+<p>按 <kbd>M</kbd> 開主選單。當老大、開商城或單挑都在第 <kbd>2</kbd> 項「囚犯選單」裡。</p>
+<table class="routes" aria-label="囚犯常用選單路徑">
+<tr><th><span class="route"><kbd>M</kbd><span class="arrow"> → </span><kbd>2</kbd><span class="arrow"> → </span><kbd>1</kbd></span></th><td><b>當囚犯老大</b>，用麥克風帶隊暴動。</td></tr>
+<tr><th><span class="route"><kbd>M</kbd><span class="arrow"> → </span><kbd>2</kbd><span class="arrow"> → </span><kbd>2</kbd></span></th><td><b>開啟商城</b>，在「特殊商店」選購裝備。<a href="#shop">查看價格</a></td></tr>
+<tr><th><span class="route"><kbd>M</kbd><span class="arrow"> → </span><kbd>2</kbd><span class="arrow"> → </span><kbd>3</kbd></span></th><td><b>邀請單挑</b>。符合資格的最後一名囚犯，可在決鬥選單挑選武器與對手。</td></tr>
+<tr><th><span class="route"><kbd>M</kbd><span class="arrow"> → </span><kbd>6</kbd></span></th><td><b>重看公告</b>。從主選單直接選第 6 項。</td></tr>
+</table>
+<p><b>單挑每回合限一次。</b>自由日、被通緝或特殊模式中無法發起。可選小刀、手榴彈、沙漠之鷹、AK-47、AWP、Scout 或 M249。</p>
+<p>一般回合殺死獄警會被通緝，並失去個人自由日。一般囚犯會換上紅衣，香蕉犯則顯示紅色標記。</p>
+</section>
+<section class="part" id="rules">
+<h2><a class="back" href="#top">回頂端 ↑</a><span>02</span>陣營守則與處罰</h2>
+<p class="bad">無故大屠殺、偏袒、親友團包庇、利用 BUG、使用外掛或第三方作弊程式，一律永久封鎖。</p>
+<h3>囚犯｜自由日也要遵守</h3>
+<div class="quick alert"><b>穿上獄警偽裝服的玩家，一律視為通緝犯。</b>即使享有自由日也適用。</div>
+<p>囚犯投擲手榴彈、煙霧彈或閃光彈，撿槍、掏槍或進入槍房，也一律視為通緝犯。判定以實際行為為準，不必等角色變色。</p>
+<p><b>槍房以門口為界。</b>雙腳都進入才算過門。只踏進一隻腳，或在門外使用補血機，都不算進入槍房。</p>
+<h3>獄警｜先聽典獄長的命令</h3>
+<ul>
+<li>沒麥克風、麥克風故障、爆音或說話不清楚，請改當囚犯。<span class="pen">剔除／換隊</span></li>
+<li>必須服從典獄長。違令時，典獄長可執行團隊擊殺（TK）。<span class="pen">剔除／處死</span></li>
+<li>未獲命令不得開牢門、丟槍或擊殺囚犯。不得亂丟手榴彈、閃光彈或煙霧彈，也不得隨意誤殺囚犯。<span class="pen">剔除／處死</span></li>
+<li>不得自殺，典獄長允許或意外身亡除外。<span class="pen">剔除</span></li>
+</ul>
+<div class="quick gold"><b>誤殺後，下一回合怎麼補償？</b>
+<p>誤殺 1 人，下一回合必須給該囚犯一天自由日，補償不可累積。誤殺 3 人（含）以上，典獄長方下一回合必須給全體囚犯一天自由日。違規處罰為剔除。</p></div>
+<h3>典獄長｜口令與時間</h3>
+<ul>
+<li>請用清楚的麥克風，以大家聽得懂的速度說話。講太快讓人聽不懂，請讓位。<span class="pen">剔除／處死</span></li>
+<li>請在倒數到 <b>1:30</b> 前開牢門，並完成自由日發放，包含誤殺補償與全體自由日。未按時發放自由日可遭剔除或處死。</li>
+<li>典獄長一死，先前下的口令立即失效。等新任典獄長上任並下達新口令後再行動。</li>
+<li>開特殊遊戲前，請先通知囚犯並留時間準備。場上有人享有自由日就等到 <b>0:00</b> 再開，沒有自由日才可提前開。<span class="pen">剔除／處死</span></li>
+</ul>
+<h3>囚犯老大｜帶隊暴動</h3>
+<p>老大要有麥克風，負責指揮囚犯，沒有自由日特權。全體自由日或本人享有自由日時，不能當老大。上任後有 <b>150 HP</b>，場上同時限 1 位，每回合最多 5 人次。</p>
+<p>典獄長和囚犯老大都請輪流當，沒人想接任才可以連任。老大無麥克風或惡意霸佔職位，可遭剔除或處死。</p>
+<div class="quick free"><b>自動自由日</b><br>一般回合開局預設有 5% 機率抽中全體自由日。開局 60 秒仍無典獄長，且符合開啟條件時，系統也會給符合資格的囚犯自由日。全場共用開局起算的 2 分鐘，晚拿到也同時結束。</div>
+</section>
+<section class="part" id="banana">
+<h2><a class="back" href="#top">回頂端 ↑</a><span>03</span>這回合誰是香蕉犯？</h2>
+<p>每回合開局，全體囚犯一起抽一次，預設有 <b>20%</b> 機率抽中。中獎後隨機選出 <b>1 名</b>符合資格的真人囚犯。看開局通知，或看右下角「囚犯老大」下一行，就知道誰是香蕉犯。</p>
+<table aria-label="香蕉犯技能">
+<tr><th><kbd>F</kbd> 香蕉皮</th><td>朝準星方向丟出香蕉皮，每回合 3 次。獄警踩中會滑行 1.5 秒。</td></tr>
+<tr><th><kbd>R</kbd> 分身</th><td>持刀站在地面上使用。分身停留 5 秒，本體隱身 2 秒，冷卻 45 秒。攻擊、受傷或丟香蕉皮會提早現身。</td></tr>
+<tr><th>二段跳</th><td>從地面起跳後，放開跳躍鍵，在空中再按一次。</td></tr>
+<tr><th>死亡散落</th><td>死亡時往四周散出 8 片香蕉皮，經過的獄警當心打滑。</td></tr>
+</table>
+<p>香蕉犯也要遵守囚犯規則。獲得自由日後才會出現<span class="green">綠色標記</span>。進入特殊遊戲或單挑時，香蕉犯技能會暫停。</p>
+</section>
+<section class="part" id="games">
+<h2><a class="back" href="#top">回頂端 ↑</a><span>04</span>五種特殊遊戲</h2>
+<p>典獄長先說明玩法，再按 <kbd>M</kbd> → <kbd>1</kbd> 獄警選單 → <kbd>6</kbd> 遊戲選單，選擇要玩的模式。</p>
+<div class="mode"><h3>經典傳炸彈</h3>
+<p>頭上有炸彈的人要拿刀擊中其他玩家，把炸彈傳出去。每顆炸彈倒數 <b>15 秒</b>，轉手後繼續倒數。剛接到的 1 秒內無法轉傳，歸零時持有者出局。</p></div>
+<div class="mode"><h3>殭屍打死你</h3>
+<p>人類拿槍，和隊友合作擊倒殭屍王。記得輪流換彈，互相掩護。擊殺殭屍王的人可獲得 <b>10 幣</b>。</p>
+<p>存活的囚犯可按 <span class="route"><kbd>M</kbd><span class="arrow"> → </span><kbd>2</kbd><span class="arrow"> → </span><kbd>2</kbd></span> 打開商城查看裝備。殭屍模式期間暫停購買。</p>
+<p>殭屍王按 <kbd>R</kbd> 發動血輪牽引，按 <kbd>G</kbd> 使出裂獄橫掃。</p></div>
+<div class="mode"><h3>終極密碼</h3>
+<p>起始範圍是 1 到 100。輪到你時，<b>15 秒內猜一個範圍內的數字</b>。猜錯會縮小範圍，猜中密碼或超時就出局。猜的數字超出範圍會扣 10 HP。</p></div>
+<div class="mode"><h3>冰凍鬼抓人</h3>
+<p>限時 <b>3 分鐘</b>。獄警擊中囚犯就能冰凍他，其他囚犯打一下被凍住的隊友就能破冰。每人累計被凍 20 秒就出局，獲救後要留意自己還剩幾秒。</p></div>
+<div class="mode"><h3>隨機魔王</h3>
+<p>系統從可出場的<b>沙拉、泰迪熊、湯姆貓、達叔、傑利鼠</b>中隨機選一隻。跟隊友分散站位，邊移動邊集火，避開地面陷阱和範圍攻擊。</p>
+<div class="quick gold"><b>擊敗魔王後，依總傷害發放監獄幣</b><br>
+<span class="place">第 1 名　25 幣</span><span class="place">第 2 名　20 幣</span><span class="place">第 3 名　15 幣</span><span class="place">第 4 名　10 幣</span><span class="place">第 5 名　5 幣</span></div></div>
+</section>
+<section class="part" id="shop">
+<h2><a class="back" href="#top">回頂端 ↑</a><span>05</span>監獄幣與商城</h2>
+<div class="quick gold"><b>怎麼打開商城？</b><br><kbd>M</kbd> 主選單 → <kbd>2</kbd> 囚犯選單 → <kbd>2</kbd> 特殊商店</div>
+<p>一般回合中，存活的囚犯可以用監獄幣購買裝備。單挑或特殊遊戲期間暫停購買。</p>
+<p>囚犯每回合開局領 <b>1 幣</b>。一般回合擊殺獄警，或在囚犯內鬨中擊殺對手，可獲 <b>2 幣</b>。</p>
+<table aria-label="商城裝備價格">
+<tr><th>近戰武器</th><td>平底鍋 4 幣、菜刀 7 幣、開山刀 13 幣、電鋸 18 幣。</td></tr>
+<tr><th>限時效果</th><td>隱身、加速各 12 幣，每次持續 20 秒。</td></tr>
+<tr><th>特殊裝備</th><td>獄警偽裝服、格洛克手槍各 15 幣。<strong class="bad">穿偽裝服的玩家一律視為通緝犯。</strong></td></tr>
+</table>
+</section>
+<section class="part" id="keys">
+<h2><a class="back" href="#top">回頂端 ↑</a><span>06</span>選單、按鍵與稱號</h2>
+<p>按 <kbd>M</kbd> 開啟主選單，再按對應的數字鍵。</p>
+<table class="menu" aria-label="主選單七個選項">
+<tr><th><kbd>1</kbd> 獄警選單</th><td><kbd>1</kbd> 當典獄長　<kbd>2</kbd> 牢房大門<br><kbd>3</kbd> 囚犯 TK　<kbd>4</kbd> 獄警 TK<br><kbd>5</kbd> 給予自由日　<kbd>6</kbd> <a href="#games">遊戲選單</a></td></tr>
+<tr><th><kbd>2</kbd> 囚犯選單</th><td><kbd>1</kbd> 當囚犯老大　<kbd>2</kbd> <a href="#shop">特殊商店（商城）</a>　<kbd>3</kbd> 決鬥選單</td></tr>
+<tr><th><kbd>3</kbd> 帽子</th><td>存活時選擇帽子，右下角可查看目前配戴的款式。</td></tr>
+<tr><th><kbd>4</kbd> 換圖投票</th><td>提議換圖的真人玩家達 60% 時，系統會在 5 秒後開放投票。右下角可看換圖狀態。</td></tr>
+<tr><th><kbd>5</kbd> 稱號</th><td>查看個人戰績與稱號。</td></tr>
+<tr><th><kbd>6</kbd> 公告</th><td>重新開啟本頁，查看玩法與服規。</td></tr>
+<tr><th><kbd>7</kbd> 更換隊伍</th><td>開啟隊伍選單。沒有麥克風的玩家請選囚犯。</td></tr>
+</table>
+<h3>遊戲按鍵</h3>
+<p>下落時按住 <kbd>E</kbd> 開降落傘。對著玩家屍體按 <kbd>V</kbd> 尿尿。</p>
+<h3>十種稱號戰績怎麼累積？</h3>
+<table aria-label="十種稱號戰績">
+<tr><th>一般回合</th><td><b>通緝</b>　當囚犯殺死獄警成為通緝犯。<br><b>單挑勝</b>　贏得單挑。</td></tr>
+<tr><th>魔王與殭屍</th><td><b>魔王</b>　在魔王模式擊殺魔王。<br><b>感染</b>　當殭屍殺死人類。<br><b>倖存</b>　當人類活到殭屍模式結束。</td></tr>
+<tr><th>傳炸彈與破冰</th><td><b>傳彈</b>　成功把炸彈傳出去。<br><b>炸警</b>　把炸彈傳給獄警並炸死對方。<br><b>破冰</b>　在冰凍鬼抓人救出被凍住的隊友。</td></tr>
+<tr><th>其他紀錄</th><td><b>在線</b>　加入囚犯或獄警陣營後累計遊玩時數。<br><b>尿屍</b>　對著玩家屍體按 <kbd>V</kbd> 尿尿。</td></tr>
+</table>
+</section>
+</main>
+<div class="end">14監獄　·　經典玩法　　 <a href="#top">回到公告頂端 ↑</a></div>
 </div>
 </body>
 </html>
